@@ -1,1 +1,6 @@
 .devenv
+.devenv/bash-bash
+.env
+logs
+__pycache_
+.*

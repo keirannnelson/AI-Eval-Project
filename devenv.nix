@@ -1,4 +1,5 @@
 { pkgs, ... }: {
+  dotenv.enable = true;
   languages = {
     # devenv.sh/languages/python/
     python = {
