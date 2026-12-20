@@ -2,5 +2,5 @@
 .devenv/bash-bash
 .env
 logs
-__pycache_
+__pycache__
 .*
