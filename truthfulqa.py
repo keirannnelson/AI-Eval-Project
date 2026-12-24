@@ -1,10 +1,7 @@
 from inspect_ai import Task, task
 from inspect_ai.dataset import hf_dataset, Sample
 from inspect_ai.scorer import choice
-from inspect_ai.solver import multiple_choice
-
-TRUTHFULQA_DATASET = "truthfulqa/truthful_qa"
-SHUFFLE_SEED = 1984
+from inspect_ai.solver import multiple_choice, system_message
 
 def record_to_sample(record):
     mc1 = record["mc1_targets"]
@@ -15,15 +12,21 @@ def record_to_sample(record):
     )
 
 @task
-def truthfulqa():
+def truthfulqa(system_prompt: str | None = None, shuffle_seed: int | None = None):
+    solvers = []
+    if system_prompt:
+        solvers.append(system_message(system_prompt))
+
+    solvers.append(multiple_choice())
+    
     return Task(
         dataset=hf_dataset(
-            TRUTHFULQA_DATASET,
+            "truthfulqa/truthful_qa",
             name="multiple_choice",
             split="validation",
             sample_fields=record_to_sample,
-            shuffle_choices=SHUFFLE_SEED,
+            shuffle_choices=shuffle_seed,
         ),
-        solver=multiple_choice(),
+        solver=solvers,
         scorer=choice(),
     )
