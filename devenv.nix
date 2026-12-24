@@ -31,7 +31,10 @@
     python = {
       enable = true;
       version = "3.12";
-      venv.enable = true;
+      venv = {
+        enable = true;
+        requirements = ./requirements.txt;
+      };
     };
   };
 }
